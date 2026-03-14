@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zaiqa — A Luxury Food Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D08A;
+      --gold-pale: #F5EDD6;
+      --dark: #0F0D0A;
+      --charcoal: #1E1A14;
+      --warm: #2C2419;
+      --ivory: #FAF7F2;
+      --cream: #F2EDE4;
+      --text: #3A3228;
+      --muted: #8C7E6E;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 6%;
+      background: rgba(15, 13, 10, 0.96);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo span {
+      color: var(--white);
+      font-style: italic;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: transparent !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 1px;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+    }
+
+    .hero-left {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 8% 6rem 6%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 320px; height: 320px;
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      bottom: -120px; right: -120px;
+      width: 400px; height: 400px;
+      border: 1px solid rgba(201,168,76,0.06);
+      border-radius: 50%;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-eyebrow span {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-left p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 1px;
+      transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(1.1);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem; left: -1.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+    }
+
+    .hero-badge .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1;
+    }
+
+    .hero-badge .lbl {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--gold);
+      padding: 0.9rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-inner span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dark);
+      padding: 0 3rem;
+    }
+
+    .marquee-inner span::before {
+      content: '✦';
+      margin-right: 3rem;
+      font-size: 0.6rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION LABEL ── */
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-label span {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(201,168,76,0.25);
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .sec-title em { font-style: italic; color: var(--gold); }
+
+    /* ── FEATURED ── */
+    .featured {
+      padding: 7rem 6%;
+      background: var(--ivory);
+    }
+
+    .featured-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .feat-img-wrap {
+      position: relative;
+    }
+
+    .feat-img-wrap img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feat-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: -20px;
+      right: 20px; bottom: 20px;
+      border: 1px solid rgba(201,168,76,0.3);
+      z-index: -1;
+    }
+
+    .feat-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.35rem 0.9rem;
+      border-radius: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .feat-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .feat-text h2 em { font-style: italic; color: var(--gold); }
+
+    .feat-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .feat-meta {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .feat-meta-item span:first-child {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .feat-meta-item span:last-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+    }
+
+    /* ── RECIPES GRID ── */
+    .recipes {
+      padding: 7rem 6%;
+      background: var(--charcoal);
+    }
+
+    .recipes .sec-title { color: var(--white); }
+    .recipes .sec-label::after { background: rgba(201,168,76,0.2); }
+
+    .recipes-grid {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(201,168,76,0.15);
+    }
+
+    .recipe-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--charcoal);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, filter 0.4s;
+      filter: brightness(0.75) saturate(1.1);
+    }
+
+    .recipe-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.55) saturate(1.2);
+    }
+
+    .recipe-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      background: linear-gradient(to top, rgba(15,13,10,0.9) 0%, rgba(15,13,10,0.1) 50%, transparent 100%);
+    }
+
+    .recipe-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      transition: color 0.3s;
+    }
+
+    .recipe-card:hover .recipe-num { color: rgba(201,168,76,0.5); }
+
+    .recipe-cat {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .recipe-overlay h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .recipe-info {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 7rem 6%;
+      background: var(--cream);
+    }
+
+    .cat-grid {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .cat-item {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--ivory);
+      border: 1px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+
+    .cat-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .cat-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .cat-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .cat-item p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      padding: 7rem 6%;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .quote-section blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.4;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .quote-section blockquote em { color: var(--gold); font-style: normal; }
+
+    .quote-author {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .quote-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 2rem;
+      opacity: 0.6;
+    }
+
+    /* ── LATEST POSTS ── */
+    .latest {
+      padding: 7rem 6%;
+      background: var(--ivory);
+    }
+
+    .latest-grid {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .post-card {
+      cursor: pointer;
+    }
+
+    .post-card-img {
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+
+    .post-card-img img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      filter: brightness(0.9);
+    }
+
+    .post-card:hover .post-card-img img { transform: scale(1.05); }
+
+    .post-card-cat {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .post-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+
+    .post-card:hover h3 { color: var(--gold); }
+
+    .post-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .post-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .post-card-meta .sep {
+      width: 3px; height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 7rem 6%;
+      background: var(--gold-pale);
+      text-align: center;
+    }
+
+    .newsletter .sec-label { justify-content: center; }
+    .newsletter .sec-label::after { display: none; }
+    .newsletter .sec-label::before { content: ''; flex: none; width: 40px; height: 1px; background: rgba(201,168,76,0.5); }
+
+    .newsletter h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .newsletter h2 em { font-style: italic; color: var(--gold); }
+
+    .newsletter p {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nl-form {
+      display: flex;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .nl-form input {
+      flex: 1;
+      padding: 1rem 1.4rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: var(--white);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      color: var(--dark);
+      outline: none;
+      border-radius: 1px 0 0 1px;
+    }
+
+    .nl-form input::placeholder { color: var(--muted); }
+    .nl-form input:focus { border-color: var(--gold); }
+
+    .nl-form button {
+      padding: 1rem 1.6rem;
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0 1px 1px 0;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+
+    .nl-form button:hover { background: var(--charcoal); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 5rem 6% 0;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span { color: var(--white); font-style: italic; }
+
+    .footer-about p {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .footer-col ul a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── ABOUT ME ── */
+    .about {
+      padding: 7rem 6%;
+      background: var(--charcoal);
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(1.05);
+    }
+
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      top: 20px; left: 20px;
+      right: -20px; bottom: -20px;
+      border: 1px solid rgba(201,168,76,0.25);
+      z-index: -1;
+    }
+
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 1.4rem;
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .about-img-badge .big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1;
+    }
+
+    .about-img-badge .small {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .about-text .sec-title { color: var(--white); }
+    .about-text .sec-label::after { background: rgba(201,168,76,0.2); }
+
+    .about-text p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p em {
+      color: var(--gold);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin: 2.5rem 0;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .about-stat {
+      padding: 1.4rem 1rem;
+      text-align: center;
+      border-right: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .about-stat:last-child { border-right: none; }
+
+    .about-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-stat .lbl {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .about-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold);
+      margin-top: 2rem;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 4rem; }
+      .about-img-wrap::after { display: none; }
+      .about-img-badge { right: 1rem; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vh; }
+      .hero-badge { display: none; }
+      .featured-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .feat-img-wrap::before { display: none; }
+      .recipes-grid { grid-template-columns: 1fr 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .latest-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 580px) {
+      .recipes-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Zai<span>qa</span></a>
+  <ul class="nav-links">
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#latest">Blog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#newsletter" class="nav-cta">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span>A Luxury Food Experience</span></div>
+    <h1>Khana <em>ek fann hai,</em> ek jazbah bhi</h1>
+    <p>Yahan har recipe ek kahani hai — umdah ingredients, sophisticated techniques, aur dil se pakaya hua khana.</p>
+    <a href="#recipes" class="btn-gold">Recipes Dekhein</a>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Luxury Food"/>
+    <div class="hero-badge">
+      <span class="num">120+</span>
+      <span class="lbl">Recipes</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Biryani</span><span>Nihari</span><span>Halwa</span><span>Korma</span><span>Shahi Tukray</span><span>Mutton Karahi</span><span>Zarda</span><span>Paye</span>
+    <span>Biryani</span><span>Nihari</span><span>Halwa</span><span>Korma</span><span>Shahi Tukray</span><span>Mutton Karahi</span><span>Zarda</span><span>Paye</span>
+  </div>
+</div>
+
+<!-- FEATURED RECIPE -->
+<section class="featured">
+  <div class="featured-inner">
+    <div class="feat-img-wrap">
+      <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=700&q=80" alt="Biryani"/>
+    </div>
+    <div class="feat-text">
+      <div class="sec-label"><span>Featured Recipe</span></div>
+      <span class="feat-tag">Main Course</span>
+      <h2>Shahi Murg <em>Biryani</em></h2>
+      <p>Yeh sirf ek dish nahi — yeh ek virasat hai. Kesar, dahi, aur murg ke behtareen pieces se bani yeh biryani aapke mehmanon ko deewana kar degi. Har dum mein ek alag hi khusboo hai.</p>
+      <div class="feat-meta">
+        <div class="feat-meta-item">
+          <span>Waqt</span>
+          <span>1 Ghanta 30 Min</span>
+        </div>
+        <div class="feat-meta-item">
+          <span>Afraad</span>
+          <span>6-8 Log</span>
+        </div>
+        <div class="feat-meta-item">
+          <span>Level</span>
+          <span>Intermediate</span>
+        </div>
+      </div>
+      <a href="#" class="btn-gold">Recipe Dekhein</a>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES GRID -->
+<section class="recipes" id="recipes">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sec-label"><span>Our Collection</span></div>
+    <h2 class="sec-title">Khaas <em>Recipes</em></h2>
+  </div>
+  <div class="recipes-grid">
+    <div class="recipe-card">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Nihari"/>
+      <div class="recipe-overlay">
+        <div class="recipe-num">01</div>
+        <div class="recipe-cat">Main Course</div>
+        <h3>Paye Nihari — Raat Bhar Paki</h3>
+        <div class="recipe-info"><span>8 Ghante</span><span>·</span><span>Advanced</span></div>
+      </div>
+    </div>
+    <div class="recipe-card">
+      <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=80" alt="Dessert"/>
+      <div class="recipe-overlay">
+        <div class="recipe-num">02</div>
+        <div class="recipe-cat">Dessert</div>
+        <h3>Shahi Tukray — Meethi Khwahish</h3>
+        <div class="recipe-info"><span>45 Min</span><span>·</span><span>Easy</span></div>
+      </div>
+    </div>
+    <div class="recipe-card">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Tikka"/>
+      <div class="recipe-overlay">
+        <div class="recipe-num">03</div>
+        <div class="recipe-cat">BBQ</div>
+        <h3>Seekh Kabab — Koilay ki Aag par</h3>
+        <div class="recipe-info"><span>1 Ghanta</span><span>·</span><span>Medium</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sec-label"><span>Browse By</span></div>
+    <h2 class="sec-title">Recipe <em>Categories</em></h2>
+  </div>
+  <div class="cat-grid" style="max-width:1200px;margin:3rem auto 0;">
+    <div class="cat-item">
+      <span class="cat-icon">🍖</span>
+      <h3>Main Course</h3>
+      <p>34 Recipes</p>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">🍮</span>
+      <h3>Desserts</h3>
+      <p>28 Recipes</p>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">🥗</span>
+      <h3>Starters</h3>
+      <p>19 Recipes</p>
+    </div>
+    <div class="cat-item">
+      <span class="cat-icon">🍵</span>
+      <h3>Drinks</h3>
+      <p>22 Recipes</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-divider"></div>
+  <blockquote>"Khana sirf pet bharti nahi — yeh <em>rooh</em> ko sakoon deti hai"</blockquote>
+  <p class="quote-author">— Zaiqa Philosophy</p>
+</section>
+
+<!-- LATEST POSTS -->
+<section class="latest" id="latest">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sec-label"><span>From The Blog</span></div>
+    <h2 class="sec-title">Taaza <em>Posts</em></h2>
+  </div>
+  <div class="latest-grid">
+    <article class="post-card">
+      <div class="post-card-img">
+        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Spices"/>
+      </div>
+      <span class="post-card-cat">Tips & Tricks</span>
+      <h3>Masalon ka Sahi Istemal — Jo koi nahi batata</h3>
+      <p>Har masale ki apni ek jagah hoti hai. Jaanein kaunsa masala kab aur kaise daalna chahiye.</p>
+      <div class="post-card-meta">
+        <span>March 2025</span>
+        <span class="sep"></span>
+        <span>5 min read</span>
+      </div>
+    </article>
+    <article class="post-card">
+      <div class="post-card-img">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Plating"/>
+      </div>
+      <span class="post-card-cat">Technique</span>
+      <h3>Restaurant Jaisa Plating Ghar par Kaise Karein?</h3>
+      <p>Kuch simple tricks se aapka khana dekhne mein bhi utna hi lazeez lagega jitna khane mein.</p>
+      <div class="post-card-meta">
+        <span>Feb 2025</span>
+        <span class="sep"></span>
+        <span>7 min read</span>
+      </div>
+    </article>
+    <article class="post-card">
+      <div class="post-card-img">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80" alt="Kitchen"/>
+      </div>
+      <span class="post-card-cat">Lifestyle</span>
+      <h3>Ek Luxury Kitchen Setup — Budget ke Andar</h3>
+      <p>Mehengi cheezein zaroori nahi — sahi tools se ghar ka kitchen bhi 5-star ban sakta hai.</p>
+      <div class="post-card-meta">
+        <span>Jan 2025</span>
+        <span class="sep"></span>
+        <span>6 min read</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <img src="/images/main.jpeg" alt="Chef"/>
+      <div class="about-img-badge">
+        <span class="big">/#/</span>
+        <span class="small">From me <br>My self</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-label"><span>About Me</span></div>
+      <h2 class="sec-title">Main hun <em>Zaiqa</em> ka Dil</h2>
+      <p>Assalam o Alaikum! Mera naam <em>M.Faheem</em> hai or ye mene ek website banae he jo Food zaiqa ke nam se he. Mera shoq tha ke me ek website banao is lye mene Food pe ek website banae he. Mujhe food recepie me to intrest nahi he par website banana mera shoq tha </p>
+      <p>Yeh blog maine isliye banaya taake apne gehray Pakistan ke traditional recipes ko aaj ke modern andaaz mein pesh kar sakun.</p>
+      <p>Mera maqsad yeh hai ke <em>har ghar ka khana restaurant jaisa</em> bane — sirf sahi technique aur thoda pyaar chahiye.</p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <span class="num">120+</span>
+          <span class="lbl">Recipes</span>
+        </div>
+        <div class="about-stat">
+          <span class="num">50k</span>
+          <span class="lbl">Readers</span>
+        </div>
+        <div class="about-stat">
+          <span class="num">10+</span>
+          <span class="lbl">Saal</span>
+        </div>
+      </div>
+      <a href="#" class="btn-gold">Poori Kahani Parho</a>
+      <span class="about-signature">M.Faheem</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="sec-label"><span>Stay Connected</span></div>
+  <h2>Naye Recipes seedha <em>Inbox</em> mein</h2>
+  <p>Har hafte ek khaas recipe aur cooking tip — bilkul free</p>
+  <form class="nl-form" onsubmit="return false;">
+    <input type="email" placeholder="Aapka email address..."/>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-about">
+      <a href="#" class="footer-logo">Zai<span>qa</span></a>
+      <p>Yeh blog un logon ke liye hai jo khane ko sirf zaroorat nahi — ek fann samajhte hain. Har recipe mein dil aur mehnat dono hain.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Recipes</h4>
+      <ul>
+        <li><a href="#">Main Course</a></li>
+        <li><a href="#">Desserts</a></li>
+        <li><a href="#">Starters</a></li>
+        <li><a href="#">Drinks</a></li>
+        <li><a href="#">BBQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul>
+        <li><a href="#">Tips & Tricks</a></li>
+        <li><a href="#">Techniques</a></li>
+        <li><a href="#">Lifestyle</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Zaiqa — Tamam Huqooq Mahfooz Hain
+  </div>
+</footer>
+
+</body>
+</html>
